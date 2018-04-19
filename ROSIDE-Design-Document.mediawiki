@@ -1,0 +1,9 @@
+=ROSIDE Design Document=
+
+__TOC__
+
+== Introduction ==
+ROSIDE is an IDE built on the Qt platform and designed to allow easy entry into programming with ROS. Though programming with ROS can be done in any IDE or text editor, many users who are new to programming are easily lost the many options available. ROSIDE will provide a ROS-specific IDE that assists users in the creation of source, message, service, launch, and other files, and editing XML and CMake files. It will also provide a block diagram-style interface for designing ROS systems and generating template files.
+
+== Design Philosophy==
+ROSIDE is intended to be an IDE for programming ROS that provides the tools and assistance necessary for someone with minimal experience to write programs that adhere to ROS standards and conventions.

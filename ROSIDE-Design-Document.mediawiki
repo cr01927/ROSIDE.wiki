@@ -95,4 +95,20 @@ Develop mode corresponds with the expected layout and functionality of a typical
 * Help ->
 ** About - Displays license information, GitHub URL, etc.
 === ROS Package Explorer ===
+The ROS Package Explorer is a dockable window in Develop mode through which the user can interact with files in the project.
+The main view of the ROS Package Explorer is a QTreeView that displays the file hierarchy of the opened project. The context menu displayed upon right clicking an item in the view depends on the type of item selected:
+==== Context Menus ====
+* Package Directory
+** New ->
+*** C++ Header file
+*** C++ Source file
+*** Executable script file ->
+**** Python
+**** Bash
+**** Other..
+*** Python source file
+==== Menu Bar ====
+The ROS Package explorer will have a small menu bar at the top for quick interactions, which will include many of the actions found in the above Context Menus
+==== Color Scheme ====
+Files in the ROS Package Explorer will be color coded to indicate git status, with icons indicating file type.
 

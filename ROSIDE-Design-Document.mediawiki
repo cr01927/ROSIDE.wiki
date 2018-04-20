@@ -5,5 +5,58 @@ __TOC__
 == Introduction ==
 ROSIDE is an IDE built on the Qt platform and designed to allow easy entry into programming with ROS. Though programming with ROS can be done in any IDE or text editor, many users who are new to programming are easily lost the many options available. ROSIDE will provide a ROS-specific IDE that assists users in the creation of source, message, service, launch, and other files, and editing XML and CMake files. It will also provide a block diagram-style interface for designing ROS systems and generating template files.
 
-== Design Philosophy==
+=== Design Philosophy===
 ROSIDE is intended to be an IDE for programming ROS that provides the tools and assistance necessary for someone with minimal experience to write programs that adhere to ROS standards and conventions.
+
+== Architecture ==
+At the top level, the ROSIDE codebase consists of a simple main.cpp file and MainWindow class. Also in the src tree are many libraries that are compiled and linked statically with the main instance and with each other, if necessary. An Object Manager class will handle the references to the objected created in these libraries, many of which should only exist in a single instance.
+
+=== Editor ===
+The Editor library contains the Editor class, which is inherited by language-specific editors. The Editor class inherits a QPlainTextEdit object and allows the user to edit text files, with features such as syntax highlighting and code completion.
+
+==== Editor ====
+The Editor class is never instantiated, only inherited by the following editor classes. It provides the basic functionality common to to all editor classes, including file save and open operations.
+===== Interface =====
+
+ EditorWidget(parent: QWidget*);
+ ~EditorWidget();
+ getFileName() : QString
+ getFullFileName() : QString
+ setFileName(fileName : QString)
+
+==== CppEditor ====
+Used to edit C++ files.
+===== Interface =====
+
+
+==== PyEditor ====
+Used to edit Python files.
+===== Interface =====
+
+
+==== CMakeEditor ====
+Used to edit CMake files.
+===== Interface =====
+
+==== MsgEditor ====
+Used to edit ROS msg files.
+===== Interface =====
+
+==== SrvEditor ====
+Used to edit ROS srv files.
+===== Interface =====
+
+
+=== Modes ===
+The Modes library contains the classes for the three primary modes of the IDE: Design, Develop, and Inspect.
+==== Mode ====
+The Mode class is never instantiated and is inherited by the following Mode subclasses. It contains the functionality common to all the IDE modes.
+===== Interface =====
+==== Design ====
+In Design mode, users use block-diagram-style tools to create ROS nodes, topics, messages and more. From this mode, a project skeleton can be generated and edited in Develop mode.
+===== Interface =====
+==== Develop ====
+In Develop mode, users interact with files in the project, using text editors to write code.
+===== Interface =====
+==== Inspect ====
+===== Interface =====

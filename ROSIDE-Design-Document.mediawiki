@@ -57,6 +57,42 @@ In Design mode, users use block-diagram-style tools to create ROS nodes, topics,
 ===== Interface =====
 ==== Develop ====
 In Develop mode, users interact with files in the project, using text editors to write code.
+===== Description =====
+Develop mode corresponds with the expected layout and functionality of a typical IDE. Develop mode includes
+*A large tabbed interface that contains text files for editing
+*A ROS Project Explorer that allows the user to browse, create, and open files with the opened ROS project (Package, metapackage, or catkin workspace).
+*A Structure explorer that displays top level functions in a source file, as well as ROS information, like topics published or subscribed to.
 ===== Interface =====
 ==== Inspect ====
 ===== Interface =====
+
+== User Interface ==
+=== File Menu ===
+* File ->
+** New -> 
+*** Workspace (Catkin) - Opens a directory browser to create a new catkin workspace
+*** Package - Opens a directory browser to first select the package's workspace, then opens a dialog box to request the package name, dependencies, and other parameters.
+*** Metapackage - Opens a directory browser to first select the metapackage's workspace, then opens a dialog box to request the metapackage name, packages, and dependencies.
+** Open ->
+*** Workspace - Opens a directory browser to open a workspace
+*** Package - Opens a directory browser to open a package
+*** Metapackage - Opens a directory browser to open a metapackage
+*** File - Opens a file browser to open a text file.
+** Save - Saves the currently focused file in the editor
+** Save All - Saves all opened files in the editor
+** Close Project - Closes the currently opened project, be it workspace, package, or other.
+** Settings - Opens Settings dialog box.
+* Edit ->
+** Undo
+** Redo
+** Cut
+** Copy
+** Paste
+** Select All
+** Find - Opens dialog box for user to find, find/replace, find in files, etc.
+** Indent
+** Unindent
+* Help ->
+** About - Displays license information, GitHub URL, etc.
+=== ROS Package Explorer ===
+
